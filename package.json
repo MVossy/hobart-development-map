@@ -1,7 +1,7 @@
 {
   "name": "hobart-development-map",
   "productName": "Hobart Development Sites",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Map and one-page feasibility statements for development sites for sale in greater Hobart, Tasmania.",
   "private": true,
   "author": "Martin Voss",
@@ -70,5 +70,8 @@
     "electron": "^45.8.2",
     "electron-builder": "^26.18.0",
     "leaflet": "^1.9.4"
+  },
+  "dependencies": {
+    "node-html-parser": "^9.0.22"
   }
 }

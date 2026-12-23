@@ -41,6 +41,22 @@ Zone only at a point (used to test each townhouse footprint):
 Is a boundary a street frontage? Query layer 2 at a point about 4 m outside the boundary. A result with
 `CAD_TYPE1` of `Casement` and tenure `Local Government Authority` is a road; `Private Parcel` is a neighbour.
 
+### Address to title, then zone at five points (used by "Get latest listings")
+
+`electron/sources/list.js` does this for each new listing:
+
+1. Parcel query on layer 38 with `where=PROP_ADD LIKE '<number> <STREET NAME> %<SUBURB> TAS%'`,
+   `outFields=*`, `outSR=4326`. The street type is dropped because the LIST abbreviates it (ST, RD, DR).
+   For "203-205" it tries the range, then the first number.
+2. Up to five points inside the title (centre, then towards each corner), one identify call each on
+   layers 3, 4, 5, 13, 14, 15. More than one zone across the points is reported as split zoning.
+3. If no title matches, one parcel in the suburb (`resultRecordCount=1`) gives a rough pin and the
+   record says so.
+
+Run live on 23 December 2026 for 13 listings plus two test addresses: 85 requests in 27 seconds, one at
+a time, no refusals. It found the known split at 41 Church Street and 93 Pass Road, and a new one at
+48 McIntyre Street (Light Industrial with Landscape Conservation).
+
 ## Things that went wrong
 
 - **Send one request at a time.** Fifteen parallel requests hit a rate limit.
@@ -52,3 +68,7 @@ Is a boundary a street frontage? Query layer 2 at a point about 4 m outside the 
 - **The zone layer can disagree with the listing.** 471 Cambridge Rd (Rural Living B) and 203-205 Old
   Beach Rd (Future Urban) are both advertised as General Residential. The layer may lag a rezoning;
   confirm with the council.
+- **Centroid 40 m off on a small lot.** The area-weighted centroid computed on raw longitude and latitude
+  lost precision and put 4 Spring Farm Road's point on the neighbouring Inner Residential land. Subtract
+  the first corner before summing.
+- **One point misses split zoning.** Test several points on the title, not only the centre.

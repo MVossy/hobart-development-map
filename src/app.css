@@ -44,3 +44,19 @@ dialog .actions { display:flex; justify-content:space-between; margin-top:14px; 
 #banner { display:none; position:absolute; z-index:1000; top:10px; left:50%; transform:translateX(-50%); background:#1f2a30; color:#fff; padding:8px 14px; border-radius:8px; font-size:13px; }
 #mapwrap { position:relative; flex:1; display:flex; }
 #nomap { display:none; margin:auto; max-width:420px; text-align:center; color:var(--muted); padding:20px; }
+
+.views { display:flex; gap:0; margin-top:10px; border:1px solid var(--line); border-radius:8px; overflow:hidden; }
+.views .view { flex:1; border:0; border-right:1px solid var(--line); border-radius:0; padding:6px 4px; font-size:12px; background:#fff; white-space:nowrap; }
+.views .view:last-child { border-right:0; }
+.views .view.on { background:var(--accent); color:#fff; font-weight:600; }
+.card .body { flex:1; min-width:0; }
+.card .star { flex:none; align-self:flex-start; border:0; background:none; font-size:22px; line-height:1; padding:0 2px; color:#b9c2c7; }
+.card .star.on, .card .star:hover { color:#e0a100; }
+.tag { display:inline-block; font-size:10px; font-weight:700; padding:1px 6px; border-radius:9px; margin-left:6px; vertical-align:2px; }
+.tag.new { background:#0b5c7a; color:#fff; }
+.meta.warn, .pop .why.warn { color:#a04000; }
+.pop .acts { margin-top:8px; display:flex; gap:6px; }
+.pin { position:relative; }
+.pinstar { position:absolute; right:-7px; top:-9px; font-size:20px; line-height:1; color:#e0a100; text-shadow:0 0 2px #fff, 0 0 2px #fff, 0 1px 2px rgba(0,0,0,.5); }
+.pinnew { position:absolute; right:-3px; top:-3px; width:11px; height:11px; border-radius:6px; background:#0b5c7a; border:2px solid #fff; }
+button:disabled { opacity:.6; cursor:default; }

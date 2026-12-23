@@ -8,16 +8,19 @@ def area(ring):
 
 
 def centroid(ring):
+    """Area-weighted centre. Computed relative to the first corner: on raw map-grid coordinates (millions of
+    metres) the formula loses precision and a small lot's centre lands tens of metres away."""
+    ox, oy = ring[0]
     a = cx = cy = 0.0
     n = len(ring)
     for i in range(n):
-        x1, y1 = ring[i]
-        x2, y2 = ring[(i + 1) % n]
+        x1, y1 = ring[i][0] - ox, ring[i][1] - oy
+        x2, y2 = ring[(i + 1) % n][0] - ox, ring[(i + 1) % n][1] - oy
         c = x1 * y2 - x2 * y1
         a += c
         cx += (x1 + x2) * c
         cy += (y1 + y2) * c
-    return (cx / (3 * a), cy / (3 * a))
+    return (ox + cx / (3 * a), oy + cy / (3 * a))
 
 
 def inside(pt, ring):

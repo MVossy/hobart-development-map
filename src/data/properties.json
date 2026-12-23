@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-23",
+  "version": "2026-12-23.2",
   "properties": [
     {
       "id": "s1",
@@ -52,8 +52,8 @@
       "zone": "Inner Residential (LIST confirmed)",
       "url": "https://www.developmentready.com.au/properties/441-macquarie-street-south-hobart-tas-7004-224957",
       "why": "LIST check: battleaxe lot with only 8.4 m of street frontage and school land on two sides. 8 townhouses fit on the setbacks tested; density allows 9. Open space and parking still to confirm. Zone test passed: all footprints Inner Residential. See the feasibility report.",
-      "lat": -42.89311,
-      "lng": 147.31143,
+      "lat": -42.89312,
+      "lng": 147.31142,
       "listParcels": [
         "macq441"
       ]
@@ -223,7 +223,7 @@
       "zone": "Local Business (Kingborough interim scheme)",
       "url": "https://www.developmentready.com.au/properties/4-spring-farm-kingston-tas-7050-258740",
       "why": "Approved medical centre site, not a housing project. The LIST title at this address is far smaller than advertised; ask the agent which titles are for sale. See the feasibility report.",
-      "lat": -42.98079,
+      "lat": -42.98078,
       "lng": 147.28725,
       "listParcels": [
         "spring4"
@@ -239,9 +239,9 @@
       "price": "For sale by offer",
       "listed": "Not shown on source",
       "area": "9,543 m²",
-      "zone": "Light Industrial (LIST confirmed)",
+      "zone": "Light Industrial, part Landscape Conservation (LIST)",
       "url": "https://www.developmentready.com.au/properties/48-mcintyre-street-mornington-tas-7018-159142",
-      "why": "Approved light industrial development. Not a housing zone; no residential concept drawn. See the feasibility report.",
+      "why": "Approved light industrial development. Not a housing zone; no residential concept drawn. Part of the title is zoned Landscape Conservation. See the feasibility report.",
       "lat": -42.86269,
       "lng": 147.39419,
       "listParcels": [

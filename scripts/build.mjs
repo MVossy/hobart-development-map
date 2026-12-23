@@ -24,6 +24,7 @@ const manifest = JSON.parse(read("reports", "manifest.json"));
 const reports = {};
 for (const [id, file] of Object.entries(manifest)) reports[id] = read("reports", file);
 const pkg = JSON.parse(read("package.json"));
+const suburbs = JSON.parse(read("src", "data", "suburbs.json")).suburbs;
 
 // JSON placed inside a <script> element must not contain a closing tag or raw line separators.
 const safeJson = (o) => JSON.stringify(o).replace(/</g, "\\u003c").replace(/\u2028/g, "\\u2028").replace(/\u2029/g, "\\u2029");
@@ -33,7 +34,8 @@ const parts = {
   "/*__LEAFLET_CSS__*/": leafletCss,
   "/*__APP_CSS__*/": read("src", "app.css"),
   "/*__LEAFLET_JS__*/": safeJs(leafletJs),
-  "/*__APP_DATA__*/null": safeJson({ version: data.version, appVersion: pkg.version, properties: data.properties, reports }),
+  "/*__APP_DATA__*/null": safeJson({ version: data.version, appVersion: pkg.version, properties: data.properties, reports, suburbs }),
+  "/*__SCREEN_JS__*/": safeJs(read("src", "screen.js")),
   "/*__APP_JS__*/": safeJs(read("src", "app.js")),
 };
 let html = read("src", "index.html");

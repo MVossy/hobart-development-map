@@ -13,10 +13,13 @@
     <header>
       <h1>Hobart Development Sites</h1>
       <div class="sub" id="count"></div>
+      <div class="views" id="views"></div>
       <div class="filters" id="filters"></div>
       <input type="search" id="q" placeholder="Search address, suburb, zone...">
       <div class="tools">
-        <button class="primary" id="addBtn">+ Add property</button>
+        <button class="primary" id="fetchBtn" title="Check the listing site for new development sites and screen them (desktop app)">Get latest listings</button>
+        <button id="addBtn">+ Add property</button>
+        <button id="shortBtn" title="Save the shortlist as a spreadsheet file">Export shortlist</button>
         <button id="exportBtn">Export data</button>
         <button id="importBtn">Import data</button>
         <button id="resetBtn" title="Discard your changes and reload the built-in list">Reset</button>
@@ -24,7 +27,7 @@
       </div>
     </header>
     <div id="list"></div>
-    <div class="note">Screening only, not planning or investment advice. Built-in pins sit at the centre of each title on the LIST. To move a pin, open a property, choose Edit, then "Set pin on map". Your changes are saved on this computer; use Export to share them.</div>
+    <div class="note">Screening only, not planning or investment advice. Listings fetched with "Get latest listings" are screened automatically from zone and area alone and have not been reviewed. Your shortlist, notes and changes are saved on this computer; use Export to share them.</div>
   </div>
   <div id="mapwrap">
     <div id="banner">Click the map to place the pin</div>
@@ -67,6 +70,7 @@
     </div>
     <label>Link to property details<input name="url" type="url" placeholder="https://"></label>
     <label>Why it has potential<textarea name="why" rows="3"></textarea></label>
+    <label>My notes (kept on this computer)<textarea name="note" rows="2"></textarea></label>
     <div class="row">
       <div><label>Latitude<input name="lat" type="number" step="any" required></label></div>
       <div><label>Longitude<input name="lng" type="number" step="any" required></label></div>
@@ -79,8 +83,15 @@
   </form>
 </dialog>
 
+<dialog id="msg">
+  <h2 id="msgTitle"></h2>
+  <div id="msgBody" style="font-size:13px;line-height:1.5"></div>
+  <div class="actions"><span></span><button class="primary" id="msgOk">OK</button></div>
+</dialog>
+
 <script>/*__LEAFLET_JS__*/</script>
 <script>window.APP_DATA = /*__APP_DATA__*/null;</script>
+<script>/*__SCREEN_JS__*/</script>
 <script>/*__APP_JS__*/</script>
 </body>
 </html>

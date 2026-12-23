@@ -37,12 +37,36 @@ npm run release          # bump, tag, push; GitHub Actions builds the installers
 | `tools/feasibility/townhouse.py` + `sites_townhouse.py` | Layout fit test and its three sites (s1, s2, s3). `EXPECTED` pins each yield. |
 | `tools/feasibility/summary.py` + `sites_summary.py` | Statements without a fitted layout (s4 to s16). |
 | `scripts/build.mjs`, `check.mjs`, `release.mjs` | Build, headless checks, release helper. |
-| `electron/main.js` | Desktop window. Report windows (blob URLs) open in-app; web links go to the default browser. |
+| `electron/main.js`, `preload.js` | Desktop window. Report windows (blob URLs) open in-app; web links go to the default browser. The preload exposes two calls to the page (`fetchListings`, `lookupParcel`); the main process does the fetching. |
+| `electron/sources/developmentready.js` | Reads the DevelopmentReady Hobart result pages (parser + pager). Tested against `scripts/fixtures/developmentready-list.html`. |
+| `electron/sources/list.js` | Address to LIST title, then zone and overlays at up to five points on it. |
+| `src/screen.js` | Automatic first-pass screening of a fetched listing (zone + area rules). Shared by the app and the checks. |
+| `src/data/suburbs.json` | Suburb to council for the six councils. A fetched listing outside this list is skipped. |
 | `docs/planning-rules.md` | Every rule applied, its source and whether it is verified. Keep it current. |
 | `docs/list-queries.md` | Exact LIST query recipes and the mistakes already made. |
 
 Property ids `s1` to `s16` are built-in. Ids starting `u` or `i` are ones a person added or imported in
-their own copy; they live in that person's browser storage, never in this repository.
+their own copy, and ids starting `dr` were fetched by "Get latest listings" (`auto: true`); all of these
+live in that person's storage on their computer, never in this repository. Shortlist, "not interested",
+notes, NEW and "may be sold" flags are kept apart from the property records, under
+`hobartDevSites.marks`, so a data refresh never wipes them.
+
+## Get latest listings (added 23 December 2026)
+
+Desktop app only: a page in a browser cannot read other sites. The button reads the DevelopmentReady
+Hobart result pages, skips listings already held (matched on the listing id at the end of the URL) and
+suburbs outside the six councils, looks each new one up on the LIST, screens it with `src/screen.js`,
+and files it under New. Held DevelopmentReady listings that no longer appear are flagged "may be sold",
+never deleted. If the site returns nothing, or the LIST cannot be reached for a listing, nothing is
+added for it.
+
+The automatic result is deliberately modest: zone and area only, no shape, frontage or layout, and no
+feasibility statement. Every such record says "Automatic screening, not reviewed". On 23 December 2026
+the screening was run over the 12 in-scope live listings and compared with the reviewed grades: same
+type on 10 of 12, and where the grade differed the automatic one was the more cautious, except
+471 Cambridge Road (B against a reviewed C, because the advertised 5.76 ha was used where the reviewed
+figure counted three separate 2 ha-zone titles) and Lot 8 Dylan Street (B against "unknown").
+Promoting a fetched listing to a reviewed one with a statement is still manual work (see Backlog).
 
 ## Rules of the road
 
@@ -59,12 +83,20 @@ These came out of mistakes in the first session. Keep to them.
    an assumption into a tick. "Approved" always means "advertised as approved, permit not sighted".
 5. **There is no FSR control** in the Tasmanian residential or business zones used here. Martin asked for
    FSR; statements show a ratio for reference and say it is not a control.
-6. **Do not scrape realestate.com.au or domain.com.au.** Both refuse automated access. Listings so far
+6. **Do not scrape realestate.com.au or domain.com.au.** Both refuse automated access. The fetcher reads
+   only pages DevelopmentReady's robots.txt allows (result pages and `?page=`), one request at a time with
+   a pause. Do not add a source without reading its robots.txt and terms first. Listings so far
    came from developmentready.com.au, realcommercial.com.au (partly blocked) and agency sites. Options
    discussed with Martin and not yet chosen: saved-search email alerts, saved result pages in a folder,
    a licensed feed.
 7. **One page per statement.** `--pdf` prints page counts; fix any that spill.
 8. **Screening, not advice.** Keep the disclaimer in the app and on every statement.
+9. **Compute centroids relative to a corner.** The area-weighted centroid formula on raw longitude and
+   latitude (or MGA metres) loses precision: a 408 m2 lot came out 40 m off and read the neighbour's zone.
+   `list.js` and `geometry.py` both subtract the first corner before the sums.
+10. **An approval is not a housing approval.** The result pages say "Development Approved" without saying
+    for what (child care, warehouse). The automatic grade is raised to A only for plainly residential
+    listings in a housing zone.
 
 ## How the townhouse fit test works
 
@@ -79,7 +111,7 @@ not a design.
 Yards must not sit exactly on a boundary line (the point-in-polygon test is unreliable there): offset
 them by 0.3 m, as the Giblin Street rows do.
 
-## State of the 16 properties (10 December 2026)
+## State of the 16 properties (23 December 2026)
 
 | Id | Site | Result | Main open point |
 | --- | --- | --- | --- |
@@ -95,7 +127,7 @@ them by 0.3 m, as the Giblin Street rows do.
 | s10 | 471 Cambridge Rd + 528, 540 Pass Rd | No extra lots | LIST says Rural Living B, listing says General Residential |
 | s11 | 203-205 Old Beach Rd | No lots until rezoned | LIST says Future Urban, listing says General Residential |
 | s12 | 4 Spring Farm Rd, Kingston | No housing concept | LIST title is 408 m2 vs 1,388 m2 advertised; interim scheme |
-| s13 to s16 | McIntyre St x2, Greenbanks Rd, Bluemetal Dr | No housing concept | Industrial zones |
+| s13 to s16 | McIntyre St x2, Greenbanks Rd, Bluemetal Dr | No housing concept | Industrial zones; 48 McIntyre St is part Landscape Conservation (found 23 Dec) |
 
 Listing dates are unknown for 15 of 16 (the sources did not show them). Several listings had offer
 deadlines in December 2026 or earlier and may be gone.
@@ -107,12 +139,15 @@ deadlines in December 2026 or earlier and may be gone.
 - Parking code numbers.
 - Frontage tests for the unit and subdivision sites (only s1 to s3 had boundaries tested for roads).
 - Concept lot layouts for subdivisions, once a site is confirmed as General Residential.
-- A way to refresh listings and retire sold ones.
+- More sources for "Get latest listings" (only DevelopmentReady so far), and a way to turn a fetched
+  listing into a reviewed one with a feasibility statement without hand-editing the generators.
+- Measure the share of a split-zoned title in each zone (the five-point test only detects the split).
+- Multi-title sales: only the first title found is zone-tested; the advertised area is used for yield.
 
 ## Conventions
 
 - Plain language in the app and statements; Martin is not a planner and neither is his friend.
 - Australian spelling. Areas in m2 or ha, lengths in metres.
-- JavaScript in `src/` is plain ES5-style with no dependencies beyond Leaflet (inlined at build time).
+- JavaScript in `src/` is plain browser script with no dependencies beyond Leaflet (inlined at build time); `getLatest()` is the one async function. The desktop side has one dependency, `node-html-parser`.
 - Python is standard library only so it runs anywhere without setup.
 - The installers are unsigned. macOS builds are produced but have never been run on a Mac.
