@@ -1,0 +1,31 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    env:
+      ELECTRON_SKIP_BINARY_DOWNLOAD: "1"   # the checks do not launch the desktop app
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Feasibility statements match their generators
+        run: python tools/feasibility/make_reports.py --check
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Build the single-file app and check it
+        run: npm test
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Hobart-Development-Map-html
+          path: dist/Hobart-Development-Map.html
+          if-no-files-found: error

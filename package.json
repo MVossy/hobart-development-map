@@ -1,0 +1,74 @@
+{
+  "name": "hobart-development-map",
+  "productName": "Hobart Development Sites",
+  "version": "0.1.0",
+  "description": "Map and one-page feasibility statements for development sites for sale in greater Hobart, Tasmania.",
+  "private": true,
+  "author": "Martin Voss",
+  "license": "UNLICENSED",
+  "main": "electron/main.js",
+  "scripts": {
+    "reports": "python tools/feasibility/make_reports.py",
+    "build": "node scripts/build.mjs",
+    "check": "node scripts/check.mjs",
+    "test": "npm run build && npm run check",
+    "start": "npm run build && electron .",
+    "dist": "npm run build && electron-builder --publish never",
+    "dist:win": "npm run build && electron-builder --win --publish never",
+    "release": "node scripts/release.mjs"
+  },
+  "build": {
+    "appId": "au.hobartdevsites.app",
+    "productName": "Hobart Development Sites",
+    "artifactName": "Hobart-Development-Sites-${version}-${os}-${arch}.${ext}",
+    "directories": {
+      "output": "release",
+      "buildResources": "build"
+    },
+    "files": [
+      "electron/**",
+      "dist/Hobart-Development-Map.html",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64",
+            "arm64"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "artifactName": "Hobart-Development-Sites-Setup-${version}.${ext}"
+    },
+    "mac": {
+      "target": [
+        {
+          "target": "dmg",
+          "arch": [
+            "x64",
+            "arm64"
+          ]
+        }
+      ],
+      "category": "public.app-category.productivity"
+    },
+    "linux": {
+      "target": [
+        "AppImage"
+      ],
+      "category": "Office"
+    }
+  },
+  "devDependencies": {
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0",
+    "leaflet": "^1.9.4"
+  }
+}

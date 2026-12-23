@@ -1,0 +1,309 @@
+{
+  "version": "2026-12-23",
+  "properties": [
+    {
+      "id": "s1",
+      "address": "3A Giblin Street",
+      "suburb": "Lenah Valley",
+      "council": "Hobart",
+      "type": "townhouse",
+      "grade": "A",
+      "price": "EOI, offers over $3.5m + GST",
+      "listed": "Not shown on source",
+      "area": "8,484 m²",
+      "zone": "General Residential (LIST confirmed)",
+      "url": "https://www.developmentready.com.au/properties/da-approved-26-townhouse-development-opportunity-minutes-from-hobart-cbd-262132",
+      "why": "LIST check: 26 townhouses fit on the General Residential standards, which is the zone's ceiling and matches the 26 advertised as approved. Only road frontage is 26.1 m on the western boundary. Roughly $135,000 per townhouse site at the asking figure. Zone test passed: all footprints General Residential. See the feasibility report.",
+      "lat": -42.87119,
+      "lng": 147.29525,
+      "listParcels": [
+        "giblin3a"
+      ]
+    },
+    {
+      "id": "s2",
+      "address": "41 Church Street",
+      "suburb": "North Hobart",
+      "council": "Hobart",
+      "type": "townhouse",
+      "grade": "B",
+      "price": "Expressions of interest",
+      "listed": "Not shown on source",
+      "area": "1,449 m²",
+      "zone": "Inner Residential / Commercial (LIST confirmed)",
+      "url": "https://rwctasmania.com/properties/commercial-for-sale/tas/north-hobart-7000/land-development/3303879",
+      "why": "LIST zone test: only the front 27.5 to 34.5 m is Inner Residential; the rear half is Commercial under a Specific Area Plan. 3 townhouses fit on the residential part (possibly 2 on density). The agent advertises approval for 7 dwellings across the whole lot; that permit was not sighted. Archaeological potential overlay. See the feasibility report.",
+      "lat": -42.87546,
+      "lng": 147.32029,
+      "listParcels": [
+        "church41"
+      ]
+    },
+    {
+      "id": "s3",
+      "address": "441 Macquarie Street",
+      "suburb": "South Hobart",
+      "council": "Hobart",
+      "type": "townhouse",
+      "grade": "B",
+      "price": "EOI, contact agent",
+      "listed": "Not shown on source",
+      "area": "1,958 m²",
+      "zone": "Inner Residential (LIST confirmed)",
+      "url": "https://www.developmentready.com.au/properties/441-macquarie-street-south-hobart-tas-7004-224957",
+      "why": "LIST check: battleaxe lot with only 8.4 m of street frontage and school land on two sides. 8 townhouses fit on the setbacks tested; density allows 9. Open space and parking still to confirm. Zone test passed: all footprints Inner Residential. See the feasibility report.",
+      "lat": -42.89311,
+      "lng": 147.31143,
+      "listParcels": [
+        "macq441"
+      ]
+    },
+    {
+      "id": "s4",
+      "address": "Lot 8, 1 Dylan Street",
+      "suburb": "Brighton",
+      "council": "Brighton",
+      "type": "townhouse",
+      "grade": "U",
+      "price": "EOI (closing date shown was 9 July 2026)",
+      "listed": "Not shown on source",
+      "area": "3,560 m²",
+      "zone": "General Residential (LIST: parent title)",
+      "url": "https://www.developmentready.com.au/properties/lot-8-1-dylan-street-brighton-tas-7030-257472",
+      "why": "Lot 8 is not on the LIST as its own title, so no layout can be drawn. Parent title is General Residential under the South Brighton Specific Area Plan. Approved for a childcare centre by the agent's account; the offer date has passed. See the feasibility report.",
+      "lat": -42.70351,
+      "lng": 147.25119,
+      "listParcels": [
+        "dylan1"
+      ]
+    },
+    {
+      "id": "s5",
+      "address": "234-250 Elizabeth Street",
+      "suburb": "Hobart",
+      "council": "Hobart",
+      "type": "units",
+      "grade": "A",
+      "price": "Contact agent",
+      "listed": "Not shown on source",
+      "area": "3,716 m² (four titles)",
+      "zone": "Central Business (LIST; listing says Commercial)",
+      "url": "https://developmentready.com.au/properties/234-250-elizabeth-street-hobart-tas-7000-97308",
+      "why": "LIST check: Central Business zone, where apartments above ground floor are a permitted use. Indicative capacity about 135 apartments on the state default 20 m height; a Hobart area plan sets the real height and is not yet applied. Archaeological potential overlay. Advertised as approved; permit not sighted. See the feasibility report.",
+      "lat": -42.87839,
+      "lng": 147.3197,
+      "listParcels": [
+        "eliz236"
+      ]
+    },
+    {
+      "id": "s6",
+      "address": "247 Elizabeth Street",
+      "suburb": "Hobart",
+      "council": "Hobart",
+      "type": "units",
+      "grade": "C",
+      "price": "Offers in excess of $4,950,000",
+      "listed": "Not shown on source",
+      "area": "1,417 m²",
+      "zone": "Central Business (LIST confirmed)",
+      "url": "https://www.realcommercial.com.au/for-sale/hobart-tas-7000/",
+      "why": "LIST check: Central Business zone, in a local heritage precinct and an archaeological potential area. Indicative ceiling about 50 apartments on the state default 20 m height; heritage and the Hobart area plan will likely cut that. No permit. See the feasibility report.",
+      "lat": -42.87763,
+      "lng": 147.31991,
+      "listParcels": [
+        "eliz247"
+      ]
+    },
+    {
+      "id": "s7",
+      "address": "21, 23 & 25 Bayfield Street and 126 Cambridge Road",
+      "suburb": "Rosny Park",
+      "council": "Clarence",
+      "type": "units",
+      "grade": "B",
+      "price": "EOI closing 17 Dec 2026, 4pm",
+      "listed": "Not shown on source",
+      "area": "3,527 m² (four titles)",
+      "zone": "Central Business (LIST confirmed)",
+      "url": "https://www.developmentready.com.au/properties/21-23-25-bayfield-street-126-cambridge-road-rosny-park-tas-7018-273119",
+      "why": "LIST check: Central Business zone, where apartments above ground floor are a permitted use. Indicative capacity about 130 apartments at 20 m; height drops near residential zones, which was not tested. No permit. See the feasibility report.",
+      "lat": -42.86729,
+      "lng": 147.37188,
+      "listParcels": [
+        "bay23"
+      ]
+    },
+    {
+      "id": "s8",
+      "address": "81 Mockridge Road",
+      "suburb": "Clarendon Vale",
+      "council": "Clarence",
+      "type": "units",
+      "grade": "B",
+      "price": "Offers in excess of $1,000,000",
+      "listed": "Not shown on source",
+      "area": "2,023 m²",
+      "zone": "Local Business (LIST confirmed)",
+      "url": "https://www.developmentready.com.au/properties/81-mockridge-road-clarendon-vale-tas-7019-260048",
+      "why": "LIST check: Local Business zone. Housing above shops is at the council's discretion; 9 m height limit. Indicative 12 to 24 apartments. Advertised as approved for a commercial and residential project; permit not sighted. See the feasibility report.",
+      "lat": -42.88765,
+      "lng": 147.44204,
+      "listParcels": [
+        "mock81"
+      ]
+    },
+    {
+      "id": "s9",
+      "address": "93 Pass Road",
+      "suburb": "Rokeby",
+      "council": "Clarence",
+      "type": "subdivision",
+      "grade": "A",
+      "price": "EOI closing 10 December",
+      "listed": "Not shown on source",
+      "area": "24.03 ha",
+      "zone": "General Residential and Open Space (LIST)",
+      "url": "https://www.developmentready.com.au/properties/93-pass-road-road-rokeby-tas-7019-271459",
+      "why": "LIST check: the title is split between General Residential and Open Space under the Paranville Specific Area Plan. The agent's 83 approved lots could not be confirmed independently. Bushfire, vegetation and landslip overlays. See the feasibility report.",
+      "lat": -42.88123,
+      "lng": 147.44654,
+      "listParcels": [
+        "pass93"
+      ]
+    },
+    {
+      "id": "s10",
+      "address": "471 Cambridge Road and 528 & 540 Pass Road",
+      "suburb": "Mornington",
+      "council": "Clarence",
+      "type": "subdivision",
+      "grade": "C",
+      "price": "EOI / private treaty",
+      "listed": "Not shown on source",
+      "area": "5.75 ha (three titles)",
+      "zone": "Rural Living Zone B (LIST; listing says General Residential)",
+      "url": "https://www.developmentready.com.au/properties/471-cambridge-road-528-540-pass-road-mornington-tas-7018-260894",
+      "why": "LIST check: all three titles are Rural Living Zone B with a 2 ha minimum lot, not General Residential as advertised. No extra lots under the current zone; about 96 lots only if rezoned. Ask the council whether a rezoning is approved. See the feasibility report.",
+      "lat": -42.85873,
+      "lng": 147.41267,
+      "listParcels": [
+        "pass540"
+      ]
+    },
+    {
+      "id": "s11",
+      "address": "203-205 Old Beach Road",
+      "suburb": "Old Beach",
+      "council": "Brighton",
+      "type": "subdivision",
+      "grade": "C",
+      "price": "Contact agent",
+      "listed": "About 7 Dec 2026",
+      "area": "6.68 ha on the LIST; 5.51 ha advertised",
+      "zone": "Future Urban (LIST; listing says General Residential)",
+      "url": "https://www.developmentready.com.au/properties/203-205-old-beach-road-old-beach-tas-7017-275137",
+      "why": "LIST check: both titles are Future Urban, a holding zone, not General Residential as advertised. No housing lots until rezoned; about 91 to 111 lots if it is. Ask the council whether a rezoning is approved. See the feasibility report.",
+      "lat": -42.75592,
+      "lng": 147.27871,
+      "listParcels": [
+        "ob203"
+      ]
+    },
+    {
+      "id": "s12",
+      "address": "4 Spring Farm Road",
+      "suburb": "Kingston",
+      "council": "Kingborough",
+      "type": "other",
+      "grade": "A",
+      "price": "Offers in excess of $800,000",
+      "listed": "Not shown on source",
+      "area": "408 m² on the LIST; 1,388 m² advertised",
+      "zone": "Local Business (Kingborough interim scheme)",
+      "url": "https://www.developmentready.com.au/properties/4-spring-farm-kingston-tas-7050-258740",
+      "why": "Approved medical centre site, not a housing project. The LIST title at this address is far smaller than advertised; ask the agent which titles are for sale. See the feasibility report.",
+      "lat": -42.98079,
+      "lng": 147.28725,
+      "listParcels": [
+        "spring4"
+      ]
+    },
+    {
+      "id": "s13",
+      "address": "48 McIntyre Street",
+      "suburb": "Mornington",
+      "council": "Clarence",
+      "type": "other",
+      "grade": "A",
+      "price": "For sale by offer",
+      "listed": "Not shown on source",
+      "area": "9,543 m²",
+      "zone": "Light Industrial (LIST confirmed)",
+      "url": "https://www.developmentready.com.au/properties/48-mcintyre-street-mornington-tas-7018-159142",
+      "why": "Approved light industrial development. Not a housing zone; no residential concept drawn. See the feasibility report.",
+      "lat": -42.86269,
+      "lng": 147.39419,
+      "listParcels": [
+        "mc48"
+      ]
+    },
+    {
+      "id": "s14",
+      "address": "44 McIntyre Street",
+      "suburb": "Mornington",
+      "council": "Clarence",
+      "type": "other",
+      "grade": "A",
+      "price": "Offers in excess of $925,000 + GST",
+      "listed": "Not shown on source",
+      "area": "1,951 m²",
+      "zone": "Light Industrial (LIST confirmed)",
+      "url": "https://www.developmentready.com.au/properties/44-mcintyre-street-mornington-tas-7018-259607",
+      "why": "Approved industrial site. Not a housing zone; no residential concept drawn. See the feasibility report.",
+      "lat": -42.86227,
+      "lng": 147.39394,
+      "listParcels": [
+        "mc44"
+      ]
+    },
+    {
+      "id": "s15",
+      "address": "14 Greenbanks Road",
+      "suburb": "Bridgewater",
+      "council": "Brighton",
+      "type": "other",
+      "grade": "U",
+      "price": "Offers in excess of $850,000",
+      "listed": "Not shown on source",
+      "area": "3,950 m²",
+      "zone": "General Industrial (LIST confirmed)",
+      "url": "https://www.developmentready.com.au/properties/14-greenbanks-road-bridgewater-tas-7030-246646",
+      "why": "Industrial land in the Brighton hub, under two local area plans and a quarry attenuation area. Not a housing zone; no residential concept drawn. See the feasibility report.",
+      "lat": -42.72481,
+      "lng": 147.23089,
+      "listParcels": [
+        "green14"
+      ]
+    },
+    {
+      "id": "s16",
+      "address": "44 Bluemetal Drive",
+      "suburb": "Bridgewater",
+      "council": "Brighton",
+      "type": "other",
+      "grade": "U",
+      "price": "By offer",
+      "listed": "Not shown on source",
+      "area": "8.09 ha",
+      "zone": "General Industrial (LIST confirmed)",
+      "url": "https://www.developmentready.com.au/properties/44-bluemetal-drive-bridgewater-246700",
+      "why": "Large industrial holding under two local area plans and a quarry attenuation area. Industrial lot subdivision only; no residential concept drawn. See the feasibility report.",
+      "lat": -42.7214,
+      "lng": 147.24072,
+      "listParcels": [
+        "blue44"
+      ]
+    }
+  ]
+}
